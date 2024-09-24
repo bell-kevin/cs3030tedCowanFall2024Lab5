@@ -226,6 +226,12 @@ Grand Total
 
 300
 
+I didn't need the following, but I found them, just in case:
+
+https://github.com/bandelin/CS3030---Scripting-Languages/blob/master/dbload
+
+https://github.com/mickzeller/WSU-Assignments/blob/master/CS%203030%20-%20Scripting%20Languages/Lab%205/code/dbload
+
 
 --------------------------------------------------------------------------------------------------------------------------
 == We're Using GitHub Under Protest ==
