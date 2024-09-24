@@ -1,0 +1,6 @@
+wnumber,firstname,lastname,email,major,course,termcode,city,state,zip
+"W0000001","Misael","Woodard","Misael.Woodard@mail.weber.edu","Technical Sales","CS 2140","201030","Meadow","ID","84002"
+"W0000001","Misael","Woodard","Misael.Woodard@mail.weber.edu","Technical Sales","CS 4650","200630","Meadow","ID","84002"
+"W0000002","Camden","Houston","Camden.Houston@mail.weber.edu","Business Admin/Management","CS 3705","200610","Alpine","AZ","84010"
+"W0000003","Adonis","Hunter","Adonis.Hunter@mail.weber.edu","Mechanical Engineering Tech","CS 4750","200610","Cottonwood Heights","AZ","84003"
+"W0000004","Reuben","Sanders","Reuben.Sanders@mail.weber.edu","Computer Science","CS 3705","201020","Woods Cross","UT","84010"

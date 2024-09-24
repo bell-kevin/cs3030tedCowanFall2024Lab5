@@ -1,0 +1,101 @@
+#!/usr/bin/python3
+# Kevin Bell
+# Lab 5 - Database Loader
+# CS 3030 - Scripting Languages
+
+import sqlite3
+import csv
+import sys
+
+def main():
+    # Check for correct usage
+    if len(sys.argv) != 3:
+        print("Usage: ./dbload INPUT OUTPUT")
+        exit(1)
+
+    input_file = sys.argv[1]
+    output_file = sys.argv[2]
+
+    # Try to open the CSV file
+    try:
+        with open(input_file, mode='r', newline='', encoding='utf-8') as csvfile:
+            reader = csv.reader(csvfile)
+            header = next(reader)  # Skip the header row
+
+            # Try to open the SQLite database
+            try:
+                conn = sqlite3.connect(output_file)
+                cursor = conn.cursor()
+
+                # Drop tables if they exist
+                cursor.execute("DROP TABLE IF EXISTS people")
+                cursor.execute("DROP TABLE IF EXISTS courses")
+
+                # Create tables
+                cursor.execute('''
+                    CREATE TABLE people (
+                        id TEXT PRIMARY KEY UNIQUE,
+                        lastname TEXT,
+                        firstname TEXT,
+                        email TEXT,
+                        major TEXT,
+                        city TEXT,
+                        state TEXT,
+                        zip TEXT
+                    )
+                ''')
+                cursor.execute('''
+                    CREATE TABLE courses (
+                        id TEXT,
+                        subjcode TEXT,
+                        coursenumber TEXT,
+                        termcode TEXT
+                    )
+                ''')
+
+                # Process each record in the CSV file
+                for row in reader:
+                    wnumber = row[0]
+                    firstname = row[1]
+                    lastname = row[2]
+                    email = row[3]
+                    major = row[4]
+                    course = row[5]
+                    termcode = row[6]
+                    city = row[7]
+                    state = row[8]
+                    zip_code = row[9]
+
+                    # Split the course into subject code and course number
+                    subjcode, coursenumber = course.split(" ")
+
+                    # Insert person into the people table
+                    try:
+                        cursor.execute('''
+                            INSERT INTO people (id, lastname, firstname, email, major, city, state, zip)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                        ''', (wnumber, lastname, firstname, email, major, city, state, zip_code))
+                    except sqlite3.IntegrityError:
+                        pass  # Ignore duplicate entries
+
+                    # Insert course into the courses table
+                    cursor.execute('''
+                        INSERT INTO courses (id, subjcode, coursenumber, termcode)
+                        VALUES (?, ?, ?, ?)
+                    ''', (wnumber, subjcode, coursenumber, termcode))
+
+                # Commit the changes and close the connection
+                conn.commit()
+                conn.close()
+                exit(0)
+
+            except Exception as e:
+                print(f"Error encountered while opening the database: {e}")
+                exit(1)
+
+    except Exception as e:
+        print(f"Error encountered while opening the CSV file: {e}")
+        exit(1)
+
+if __name__ == "__main__":
+    main()
